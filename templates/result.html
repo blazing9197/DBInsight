@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}决策结果 | DBInsight{% endblock %}{% block content %}
+<div class="breadcrumb"><a href="/">学习任务</a> / 决策反馈</div>
+<section class="result-hero"><div class="eyebrow">DECISION REVIEW</div><h1>本次决策评估</h1><div class="score-ring"><strong>{{ score }}</strong><span>/ 100</span></div><h2>{% if score>=70 %}达到本次训练目标{% else %}继续完善，再挑战一次{% endif %}</h2><p>{{ feedback }}</p><span class="tag">{{ scenario.title }}</span><p class="muted" style="margin-top:12px">评分方式：{{ evaluation.score_source }}</p></section>
+<div class="panel"><h3>维度评分</h3><div class="grid two">
+<div class="stat-card"><span>优化方案合理性</span><strong>{{ evaluation.dimensions.solution }}<small>/25</small></strong></div>
+<div class="stat-card"><span>技术依据</span><strong>{{ evaluation.dimensions.rationale }}<small>/25</small></strong></div>
+<div class="stat-card"><span>业务收益与风险</span><strong>{{ evaluation.dimensions.impact }}<small>/25</small></strong></div>
+<div class="stat-card"><span>验证与回滚</span><strong>{{ evaluation.dimensions.validation }}<small>/25</small></strong></div>
+</div></div>
+<div class="panel"><h3>做得好的地方</h3><ul>{% for item in evaluation.strengths %}<li>{{ item }}</li>{% else %}<li>暂无。</li>{% endfor %}</ul><h3 style="margin-top:22px">建议改进</h3><ul>{% for item in evaluation.improvements %}<li>{{ item }}</li>{% else %}<li>暂无。</li>{% endfor %}</ul></div>
+<div class="panel"><h3>本次提交内容</h3><dl class="review"><dt>优化方案</dt><dd>{{ decision }}</dd><dt>决策依据</dt><dd>{{ rationale }}</dd><dt>预期影响</dt><dd>{{ impact }}</dd><dt>验证与回滚</dt><dd>{{ rollback }}</dd></dl></div>
+<div class="actions"><a class="btn primary" href="/scenario/{{ 'slow_orders' if scenario.title=='电商订单查询变慢' else 'lock_wait' }}">再次练习</a><a class="btn secondary" href="/report">查看学习报告</a></div>{% endblock %}
