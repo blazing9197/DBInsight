@@ -1,5 +1,83 @@
-.env
-.venv/
-__pycache__/
-*.pyc
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Linux
+*~
+.nfs*
+
+# Python 缓存和编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Python 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# 环境变量和敏感配置
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 日志和临时文件
+*.log
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# 测试和代码检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# 打包和构建文件
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# 数据库临时文件
+*.sqlite-journal
+*.db-journal
+
+# Python 运行状态文件
+*.pid
+*.pid.lock
